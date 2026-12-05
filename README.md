@@ -68,7 +68,7 @@ Tableau de bord : http://localhost:8090/
 | 3.1 / 3.2 Sans verrou / avec verrou | fait — `supervisor.lock=false/true`, prouvé dans `supervisor-service/.../SectionCritiqueTest.java` |
 | 3.3 Protocole par jetons | fait — mode `tokens`, voir [CONCEPTION_3.3.md](CONCEPTION_3.3.md) |
 | 3.4 ZooKeeper | comparaison décrite dans [CONCEPTION_3.3.md](CONCEPTION_3.3.md) (non implémentée) |
-| 4. Tests | en cours — unitaires (JUnit 5, MockRestServiceServer), concurrence (threads + `CountDownLatch`), intégration HTTP (`SupervisorHttpIntegrationTest`, `@SpringBootTest`), résilience (service injoignable) |
+| 4. Tests | fait — unitaires (JUnit 5, Mockito, MockRestServiceServer), concurrence (threads + `CountDownLatch`, `TokenSimulationTest`), intégration HTTP (`SupervisorHttpIntegrationTest`, `TokenHttpIntegrationTest`), résilience (service injoignable, service trop lent : `SlowServiceResilienceTest`) |
 | 6. DevOps | CI GitHub Actions faite (voir ci-dessous) ; Docker / Kafka / Kubernetes à faire |
 
 Lancer les tests d'un service : `mvn test` depuis son dossier.
