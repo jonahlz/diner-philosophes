@@ -6,38 +6,7 @@
     <title>Moniteur des philosophes</title>
     <link rel="stylesheet" th:href="@{/style.css}">
 </head>
-<hr>
 
-<h2>Historique des événements</h2>
-
-<div class="histories">
-
-    <div class="history" th:each="p : ${philosophers}">
-
-    <h3 th:text="'Philosophe ' + ${p.id()}"></h3>
-
-    <p th:if="${p.history().isEmpty()}">
-        Aucun événement reçu.
-    </p>
-
-    <p th:if="${p.missingEvents()}" style="color: red;">
-        Attention : historique incomplet.
-    </p>
-
-    <table border="1" th:unless="${p.history().isEmpty()}">
-        <tr>
-            <th>Horloge logique</th>
-            <th>Événement</th>
-        </tr>
-
-        <tr th:each="event : ${p.history()}">
-            <td th:text="${event.clock()}"></td>
-            <td th:text="${event.type()}"></td>
-        </tr>
-    </table>
-    
-	</div>
-</div>
 <body>
 
     <h1>Le dîner des philosophes</h1>
@@ -63,6 +32,38 @@
             <td th:text="${p.missingEvents() ? 'Oui' : 'Non'}"></td>
         </tr>
     </table>
+    
+    <hr>
+	
+	<h2>Historique des événements (15 derniers par philosophe</h2>
+	
+	<div class="histories">
+	
+	    <div class="history" th:each="p : ${philosophers}">
+	
+	    <h3 th:text="'Philosophe ' + ${p.id()}"></h3>
+	
+	    <p th:if="${p.history().isEmpty()}">
+	        Aucun événement reçu.
+	    </p>
+	
+	    <p th:if="${p.missingEvents()}" style="color: red;">
+	        Attention : historique incomplet.
+	    </p>
+	
+	    <table border="1" th:unless="${p.history().isEmpty()}">
+	        <tr>
+	            <th>Horloge logique</th>
+	            <th>Événement</th>
+	        </tr>
+	
+	        <tr th:each="event : ${p.history()}">
+	            <td th:text="${event.clock()}"></td>
+	            <td th:text="${event.type()}"></td>
+	        </tr>
+	    </table>
+	    
+		</div>
 
 </body>
 </html>
