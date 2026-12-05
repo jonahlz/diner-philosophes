@@ -61,7 +61,18 @@ la liste où il stocke les événements doit supporter les accès concurrents.
 Le philosophe attrape l'erreur, l'affiche dans sa console et **continue** sa boucle.
 Le moniteur peut donc être démarré avant ou après les philosophes.
 
-## 5. Tester le moniteur sans les philosophes
+## 5. Ce que le superviseur expose (pour information, ne concerne pas le moniteur)
+
+Fourchettes numérotées de 1 à 5. Le philosophe `i` utilise les fourchettes `i` et `i+1` (le 5 utilise 5 et 1).
+
+| Méthode | URL                                        | Réponse |
+|---------|--------------------------------------------|---------|
+| `GET`   | `/forks`                                   | `[0, 3, 0, 0, 1]` : détenteur de chaque fourchette (0 = libre) |
+| `GET`   | `/forks/{fork}`                            | `true` si la fourchette est libre |
+| `POST`  | `/forks/{fork}/take?philosopherId={id}`    | `true` si obtenue, `false` sinon |
+| `POST`  | `/forks/{fork}/release?philosopherId={id}` | `200` |
+
+## 6. Tester le moniteur sans les philosophes
 
 PowerShell (Windows) :
 
