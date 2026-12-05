@@ -44,6 +44,28 @@ public class SupervisorClient {
         }
     }
 
+    /** Partie 3 — POST /forks/take-both : demande les deux fourchettes d'un coup. */
+    public boolean takeBoth(int philosopherId) {
+        try {
+            Boolean taken = restTemplate.postForObject(
+                    supervisorUrl + "/forks/take-both?philosopherId={id}", null, Boolean.class, philosopherId);
+            return Boolean.TRUE.equals(taken);
+        } catch (RestClientException e) {
+            System.out.println("   (superviseur injoignable : " + e.getClass().getSimpleName() + ")");
+            return false;
+        }
+    }
+
+    /** Partie 3 — POST /forks/release-both : rend les deux fourchettes. */
+    public void releaseBoth(int philosopherId) {
+        try {
+            restTemplate.postForObject(
+                    supervisorUrl + "/forks/release-both?philosopherId={id}", null, Void.class, philosopherId);
+        } catch (RestClientException e) {
+            System.out.println("   (superviseur injoignable : " + e.getClass().getSimpleName() + ")");
+        }
+    }
+
     /** POST /forks/{fork}/release : rend la fourchette. */
     public void release(int fork, int philosopherId) {
         try {

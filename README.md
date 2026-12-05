@@ -50,7 +50,11 @@ mvn spring-boot:run "-Dspring-boot.run.arguments=--server.port=8082 --philosophe
 Options utiles (à ajouter dans `-Dspring-boot.run.arguments=...`) :
 
 - `--philosopher.mode=spoiled` : partie 1, philosophes gâtés (pas de superviseur) ;
-- `--philosopher.delay-between-forks-ms=2000` : provoque facilement l'interblocage (partie 2).
+- `--philosopher.delay-between-forks-ms=2000` : provoque facilement l'interblocage (partie 2) ;
+- `--philosopher.mode=both` : partie 3, les deux fourchettes demandées en une seule requête.
+
+Côté superviseur (partie 3) : `mvn spring-boot:run "-Dspring-boot.run.arguments=--supervisor.lock=false"`
+lance la version **sans verrou** (3.1). Par défaut, le verrou est activé (3.2).
 
 Tableau de bord : http://localhost:8090/
 
@@ -60,6 +64,6 @@ Tableau de bord : http://localhost:8090/
 |-----------------|------|
 | 1. Philosophes gâtés + moniteur | philosophes faits (`--philosopher.mode=spoiled`) ; moniteur en cours |
 | 2. Superviseur naïf + failles | fait — failles prouvées dans `supervisor-service/.../ForkServiceTest.java` |
-| 3.1 / 3.2 Sans verrou / avec verrou | à faire |
+| 3.1 / 3.2 Sans verrou / avec verrou | fait — `supervisor.lock=false/true`, prouvé dans `supervisor-service/.../SectionCritiqueTest.java` |
 | 3.3 Protocole par jetons | conception (présentée à l'oral) |
 | 4. Tests | à faire |

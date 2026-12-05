@@ -71,6 +71,8 @@ Fourchettes numérotées de 1 à 5. Le philosophe `i` utilise les fourchettes `i
 | `GET`   | `/forks/{fork}`                            | `true` si la fourchette est libre |
 | `POST`  | `/forks/{fork}/take?philosopherId={id}`    | `true` si obtenue, `false` sinon |
 | `POST`  | `/forks/{fork}/release?philosopherId={id}` | `200` |
+| `POST`  | `/forks/take-both?philosopherId={id}`      | Partie 3 : `true` si les **deux** fourchettes sont obtenues, sinon `false` (rien n'est réservé) |
+| `POST`  | `/forks/release-both?philosopherId={id}`   | Partie 3 : `200` ; seul le détenteur libère ses fourchettes |
 
 ## 6. Tester le moniteur sans les philosophes
 

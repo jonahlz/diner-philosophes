@@ -12,7 +12,8 @@ import org.springframework.stereotype.Component;
  *
  * Deux modes (propriété philosopher.mode) :
  *  - "spoiled"    : partie 1, philosophe gâté, aucune fourchette à demander ;
- *  - "supervisor" : partie 2, il demande ses deux fourchettes au superviseur, une par une.
+ *  - "supervisor" : partie 2, il demande ses deux fourchettes au superviseur, une par une ;
+ *  - "both"       : partie 3, il demande ses deux fourchettes en UNE seule requête.
  *
  * Fourchettes : le philosophe i utilise la fourchette i (gauche) et la fourchette i+1 (droite),
  * avec un retour à 1 après N (le philosophe 5 utilise les fourchettes 5 et 1).
@@ -68,6 +69,8 @@ public class Philosopher {
             sendEvent("HUNGRY");
             if (mode.equals("supervisor")) {
                 takeForks();
+            } else if (mode.equals("both")) {
+                takeBothForks();
             }
 
             sendEvent("EATING");
@@ -76,6 +79,8 @@ public class Philosopher {
             if (mode.equals("supervisor")) {
                 supervisor.release(leftFork(id), id);
                 supervisor.release(rightFork(id, count), id);
+            } else if (mode.equals("both")) {
+                supervisor.releaseBoth(id);
             }
             sendEvent("DONE");
         }
@@ -101,6 +106,19 @@ public class Philosopher {
             }
             pause(200, 500);
         }
+    }
+
+    /**
+     * Partie 3 : demande les deux fourchettes en une seule requête, jusqu'à les obtenir.
+     * Si c'est refusé, il ne garde rien : ses voisins peuvent manger pendant qu'il attend.
+     */
+    private void takeBothForks() {
+        System.out.println("Philosophe " + id + " veut les fourchettes "
+                + leftFork(id) + " et " + rightFork(id, count));
+        while (!supervisor.takeBoth(id)) {
+            pause(200, 500);
+        }
+        System.out.println("Philosophe " + id + " a obtenu ses deux fourchettes");
     }
 
     static int leftFork(int id) {
