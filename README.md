@@ -52,7 +52,8 @@ Options utiles (à ajouter dans `-Dspring-boot.run.arguments=...`) :
 - `--philosopher.mode=spoiled` : partie 1, philosophes gâtés (pas de superviseur) ;
 - `--philosopher.delay-between-forks-ms=2000` : provoque facilement l'interblocage (partie 2) ;
 - `--philosopher.mode=both` : partie 3, les deux fourchettes demandées en une seule requête ;
-- `--philosopher.mode=tokens` : partie 3.3, protocole par jetons **sans superviseur** (lancer les 5 philosophes ; état visible sur http://localhost:8081/tokens, etc.).
+- `--philosopher.mode=tokens` : partie 3.3, protocole par jetons **sans superviseur** (lancer les 5 philosophes ; état visible sur http://localhost:8081/tokens, etc.) ;
+- `--philosopher.mode=graph` : partie 5, le philosophe sert de Master ou de Worker (voir [PARTIE_5.md](PARTIE_5.md)).
 
 Côté superviseur (partie 3) : `mvn spring-boot:run "-Dspring-boot.run.arguments=--supervisor.lock=false"`
 lance la version **sans verrou** (3.1). Par défaut, le verrou est activé (3.2).
@@ -69,7 +70,8 @@ Tableau de bord : http://localhost:8090/
 | 3.3 Protocole par jetons | fait — mode `tokens`, voir [CONCEPTION_3.3.md](CONCEPTION_3.3.md) |
 | 3.4 ZooKeeper | comparaison décrite dans [CONCEPTION_3.3.md](CONCEPTION_3.3.md) (non implémentée) |
 | 4. Tests | fait — unitaires (JUnit 5, Mockito, MockRestServiceServer), concurrence (threads + `CountDownLatch`, `TokenSimulationTest`), intégration HTTP (`SupervisorHttpIntegrationTest`, `TokenHttpIntegrationTest`), résilience (service injoignable, service trop lent : `SlowServiceResilienceTest`) |
-| 6. DevOps | CI GitHub Actions faite (voir ci-dessous) ; Docker / Kafka / Kubernetes à faire |
+| 5. Master–Worker sur graphe | fait — degrés et accessibilité, relance des tâches, mesures : voir [PARTIE_5.md](PARTIE_5.md) |
+| 6. DevOps | CI GitHub Actions faite (voir ci-dessous) ; Docker / Kafka / Kubernetes non réalisés (choix) |
 
 Lancer les tests d'un service : `mvn test` depuis son dossier.
 

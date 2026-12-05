@@ -16,7 +16,8 @@ import org.springframework.stereotype.Component;
  *  - "spoiled"    : partie 1, philosophe gâté, aucune fourchette à demander ;
  *  - "supervisor" : partie 2, il demande ses deux fourchettes au superviseur, une par une ;
  *  - "both"       : partie 3, il demande ses deux fourchettes en UNE seule requête ;
- *  - "tokens"     : partie 3.3, pas de superviseur, jetons échangés entre philosophes (TokenProtocol).
+ *  - "tokens"     : partie 3.3, pas de superviseur, jetons échangés entre philosophes (TokenProtocol) ;
+ *  - "graph"      : partie 5, il ne dîne pas : il sert de Master ou de Worker (package graph).
  *
  * Fourchettes : le philosophe i utilise la fourchette i (gauche) et la fourchette i+1 (droite),
  * avec un retour à 1 après N (le philosophe 5 utilise les fourchettes 5 et 1).
@@ -69,6 +70,10 @@ public class Philosopher {
      */
     @EventListener(ApplicationReadyEvent.class)
     public void start() {
+        if (mode.equals("graph")) {
+            System.out.println("Philosophe " + id + " en mode graph : prêt à servir de Master ou de Worker");
+            return; // pas de boucle de repas
+        }
         System.out.println("Philosophe " + id + " démarre en mode " + mode
                 + " (fourchettes " + leftFork(id) + " et " + rightFork(id, count) + ")");
         new Thread(this::live, "philosophe-" + id).start();
