@@ -1,0 +1,65 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #253044;
+    margin: 30px;
+}
+
+h1 {
+    text-align: center;
+}
+
+h2 {
+    margin-top: 30px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    border: 1px solid #dddddd;
+}
+
+th {
+    background-color: #253044;
+    color: white;
+}
+
+.THINKING {
+    color: #64748b;
+    font-weight: bold;
+}
+
+.HUNGRY {
+    color: #d97706;
+    font-weight: bold;
+}
+
+.EATING {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.warning {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.histories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.history {
+    flex: 1;
+    min-width: 250px;
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+}
