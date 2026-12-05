@@ -63,11 +63,17 @@ Tableau de bord : http://localhost:8090/
 
 | Partie du sujet | État |
 |-----------------|------|
-| 1. Philosophes gâtés + moniteur | philosophes faits (`--philosopher.mode=spoiled`) ; moniteur en cours |
+| 1. Philosophes gâtés + moniteur | fait — philosophes `--philosopher.mode=spoiled`, tableau de bord sur http://localhost:8090/ |
 | 2. Superviseur naïf + failles | fait — failles prouvées dans `supervisor-service/.../ForkServiceTest.java` |
 | 3.1 / 3.2 Sans verrou / avec verrou | fait — `supervisor.lock=false/true`, prouvé dans `supervisor-service/.../SectionCritiqueTest.java` |
 | 3.3 Protocole par jetons | fait — mode `tokens`, voir [CONCEPTION_3.3.md](CONCEPTION_3.3.md) |
 | 3.4 ZooKeeper | comparaison décrite dans [CONCEPTION_3.3.md](CONCEPTION_3.3.md) (non implémentée) |
 | 4. Tests | en cours — unitaires (JUnit 5, MockRestServiceServer), concurrence (threads + `CountDownLatch`), intégration HTTP (`SupervisorHttpIntegrationTest`, `@SpringBootTest`), résilience (service injoignable) |
+| 6. DevOps | CI GitHub Actions faite (voir ci-dessous) ; Docker / Kafka / Kubernetes à faire |
 
 Lancer les tests d'un service : `mvn test` depuis son dossier.
+
+## Intégration continue
+
+À chaque push sur `main`, GitHub Actions lance `mvn test` sur les 3 services
+(fichier `.github/workflows/ci.yml`). Résultats dans l'onglet **Actions** du dépôt.
