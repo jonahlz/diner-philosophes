@@ -74,6 +74,19 @@ Fourchettes numérotées de 1 à 5. Le philosophe `i` utilise les fourchettes `i
 | `POST`  | `/forks/take-both?philosopherId={id}`      | Partie 3 : `true` si les **deux** fourchettes sont obtenues, sinon `false` (rien n'est réservé) |
 | `POST`  | `/forks/release-both?philosopherId={id}`   | Partie 3 : `200` ; seul le détenteur libère ses fourchettes |
 
+## 5 bis. Entre philosophes (partie 3.3, mode `tokens`, pour information)
+
+Le philosophe `j` écoute sur le port `8080 + j`.
+
+| Méthode | URL                              | Signification |
+|---------|----------------------------------|---------------|
+| `POST`  | `/tokens/request?from={id}&ts={ts}` | demande horodatée (horloge de Lamport) |
+| `POST`  | `/tokens/give?fork={fork}`       | on lui donne le jeton de cette fourchette |
+| `POST`  | `/tokens/done?from={id}&ts={ts}` | la demande `(id, ts)` est terminée |
+| `GET`   | `/tokens`                        | état : horloge, jetons détenus, demandes connues, repas |
+
+Les événements envoyés au moniteur ne changent pas : même format, même horloge locale sans trou.
+
 ## 6. Tester le moniteur sans les philosophes
 
 PowerShell (Windows) :

@@ -2,6 +2,8 @@ package fr.philo.philosopher;
 
 import java.util.Random;
 
+import jakarta.annotation.PreDestroy;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.event.EventListener;
@@ -13,7 +15,8 @@ import org.springframework.stereotype.Component;
  * Deux modes (propriété philosopher.mode) :
  *  - "spoiled"    : partie 1, philosophe gâté, aucune fourchette à demander ;
  *  - "supervisor" : partie 2, il demande ses deux fourchettes au superviseur, une par une ;
- *  - "both"       : partie 3, il demande ses deux fourchettes en UNE seule requête.
+ *  - "both"       : partie 3, il demande ses deux fourchettes en UNE seule requête ;
+ *  - "tokens"     : partie 3.3, pas de superviseur, jetons échangés entre philosophes (TokenProtocol).
  *
  * Fourchettes : le philosophe i utilise la fourchette i (gauche) et la fourchette i+1 (droite),
  * avec un retour à 1 après N (le philosophe 5 utilise les fourchettes 5 et 1).
@@ -27,6 +30,7 @@ public class Philosopher {
     private final long delayBetweenForksMs;
     private final MonitorClient monitor;
     private final SupervisorClient supervisor;
+    private final TokenProtocol tokens;
     private final Random random = new Random();
 
     /**
@@ -35,18 +39,27 @@ public class Philosopher {
      */
     private long clock = 0;
 
+    /**
+     * Passe à false quand Spring s'arrête (voir stop()), pour que la boucle se termine.
+     * volatile : la valeur est écrite par le thread de Spring et lue par le thread du philosophe ;
+     * sans volatile, le thread du philosophe pourrait ne jamais voir le changement.
+     */
+    private volatile boolean running = true;
+
     public Philosopher(@Value("${philosopher.id}") int id,
                        @Value("${philosopher.mode}") String mode,
                        @Value("${philosophers.count}") int count,
                        @Value("${philosopher.delay-between-forks-ms}") long delayBetweenForksMs,
                        MonitorClient monitor,
-                       SupervisorClient supervisor) {
+                       SupervisorClient supervisor,
+                       TokenProtocol tokens) {
         this.id = id;
         this.mode = mode;
         this.count = count;
         this.delayBetweenForksMs = delayBetweenForksMs;
         this.monitor = monitor;
         this.supervisor = supervisor;
+        this.tokens = tokens;
     }
 
     /**
@@ -61,8 +74,14 @@ public class Philosopher {
         new Thread(this::live, "philosophe-" + id).start();
     }
 
+    /** Appelée par Spring à l'arrêt de l'application (Ctrl+C, ou fin d'un test). */
+    @PreDestroy
+    public void stop() {
+        running = false;
+    }
+
     private void live() {
-        while (true) {
+        while (running) {
             System.out.println("Philosophe " + id + " pense");
             pause(1000, 3000);
 
@@ -71,6 +90,10 @@ public class Philosopher {
                 takeForks();
             } else if (mode.equals("both")) {
                 takeBothForks();
+            } else if (mode.equals("tokens")) {
+                if (!waitForTokens()) {
+                    return; // application arrêtée pendant l'attente
+                }
             }
 
             sendEvent("EATING");
@@ -81,6 +104,8 @@ public class Philosopher {
                 supervisor.release(rightFork(id, count), id);
             } else if (mode.equals("both")) {
                 supervisor.releaseBoth(id);
+            } else if (mode.equals("tokens")) {
+                tokens.finishEating();
             }
             sendEvent("DONE");
         }
@@ -119,6 +144,28 @@ public class Philosopher {
             pause(200, 500);
         }
         System.out.println("Philosophe " + id + " a obtenu ses deux fourchettes");
+    }
+
+    /**
+     * Partie 3.3 : diffuse sa demande, puis attend d'avoir les deux jetons.
+     * Les jetons arrivent par HTTP (TokenController), sur d'autres threads.
+     * Toutes les 2 s sans manger, on retransmet la demande (message perdu, philosophe démarré en retard...).
+     */
+    private boolean waitForTokens() {
+        tokens.askForks();
+        long waitedMs = 0;
+        while (!tokens.tryStartEating()) {
+            if (!running) {
+                return false;
+            }
+            pause(100, 100);
+            waitedMs += 100;
+            if (waitedMs % 2000 == 0) {
+                tokens.retransmit();
+            }
+        }
+        System.out.println("Philosophe " + id + " a ses deux jetons");
+        return true;
     }
 
     static int leftFork(int id) {
