@@ -66,4 +66,6 @@ Tableau de bord : http://localhost:8090/
 | 2. Superviseur naïf + failles | fait — failles prouvées dans `supervisor-service/.../ForkServiceTest.java` |
 | 3.1 / 3.2 Sans verrou / avec verrou | fait — `supervisor.lock=false/true`, prouvé dans `supervisor-service/.../SectionCritiqueTest.java` |
 | 3.3 Protocole par jetons | conception (présentée à l'oral) |
-| 4. Tests | à faire |
+| 4. Tests | en cours — unitaires (JUnit 5, MockRestServiceServer), concurrence (threads + `CountDownLatch`), intégration HTTP (`SupervisorHttpIntegrationTest`, `@SpringBootTest`), résilience (service injoignable) |
+
+Lancer les tests d'un service : `mvn test` depuis son dossier.
