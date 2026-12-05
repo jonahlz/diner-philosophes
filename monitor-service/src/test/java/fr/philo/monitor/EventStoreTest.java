@@ -82,4 +82,39 @@ class EventStoreTest {
 
         assertFalse(eventStore.hasMissingEvents(1));
     }
+    
+    @Test
+    void testConcurrentEvents() throws InterruptedException {
+
+        Thread[] threads = new Thread[5];
+
+        for (int i = 0; i < threads.length; i++) {
+
+            int philosopherId = i + 1;
+
+            threads[i] = new Thread(() -> {
+
+                for (int clock = 1; clock <= 100; clock++) {
+                    eventStore.addEvent(
+                        new Event(philosopherId, "HUNGRY", clock)
+                    );
+                }
+            });
+
+            threads[i].start();
+        }
+
+        for (Thread thread : threads) {
+            thread.join();
+        }
+
+        assertEquals(500, eventStore.getEvents().size());
+
+        for (int id = 1; id <= 5; id++) {
+            assertEquals(100,
+                    eventStore.getEventsByPhilosopher(id).size());
+
+            assertFalse(eventStore.hasMissingEvents(id));
+        }
+    }
 }
