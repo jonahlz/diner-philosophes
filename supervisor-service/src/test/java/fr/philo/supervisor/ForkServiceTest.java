@@ -24,7 +24,7 @@ class ForkServiceTest {
 
     @Test
     void fonctionnement_prendreUneFourchetteLibre() {
-        ForkService forks = new ForkService(5, 0);
+        ForkService forks = new ForkService(5, 0, false);
 
         assertTrue(forks.take(2, 1));
         assertFalse(forks.isFree(2));
@@ -33,7 +33,7 @@ class ForkServiceTest {
 
     @Test
     void fonctionnement_refuserUneFourchetteDejaPrise() {
-        ForkService forks = new ForkService(5, 0);
+        ForkService forks = new ForkService(5, 0, false);
         forks.take(2, 1);
 
         assertFalse(forks.take(2, 3));
@@ -41,7 +41,7 @@ class ForkServiceTest {
 
     @Test
     void fonctionnement_rendreUneFourchette() {
-        ForkService forks = new ForkService(5, 0);
+        ForkService forks = new ForkService(5, 0, false);
         forks.take(2, 1);
         forks.release(2, 1);
 
@@ -50,7 +50,7 @@ class ForkServiceTest {
 
     @Test
     void fonctionnement_numeroDeFourchetteInvalide() {
-        ForkService forks = new ForkService(5, 0);
+        ForkService forks = new ForkService(5, 0, false);
 
         assertThrows(IllegalArgumentException.class, () -> forks.take(6, 1));
     }
@@ -65,7 +65,7 @@ class ForkServiceTest {
      */
     @Test
     void faille_interblocageQuandChacunTientSaFourchetteGauche() {
-        ForkService forks = new ForkService(5, 0);
+        ForkService forks = new ForkService(5, 0, false);
         for (int p = 1; p <= 5; p++) {
             assertTrue(forks.take(p, p)); // fourchette gauche
         }
@@ -82,7 +82,7 @@ class ForkServiceTest {
      */
     @Test
     void faille_unPhilosophePeutRendreLaFourchetteDunAutre() {
-        ForkService forks = new ForkService(5, 0);
+        ForkService forks = new ForkService(5, 0, false);
         forks.take(1, 1);
 
         forks.release(1, 3);
@@ -96,7 +96,7 @@ class ForkServiceTest {
      */
     @Test
     void faille_unPhilosophePeutPrendreUneFourchetteQuiNestPasLaSienne() {
-        ForkService forks = new ForkService(5, 0);
+        ForkService forks = new ForkService(5, 0, false);
 
         assertTrue(forks.take(4, 1));
     }
@@ -109,7 +109,7 @@ class ForkServiceTest {
      */
     @Test
     void faille_uneFourchetteDonneeAPlusieursPhilosophesEnMemeTemps() throws InterruptedException {
-        ForkService forks = new ForkService(5, 50);
+        ForkService forks = new ForkService(5, 50, false);
         int nbThreads = 10;
         CountDownLatch depart = new CountDownLatch(1);
         CountDownLatch fin = new CountDownLatch(nbThreads);
