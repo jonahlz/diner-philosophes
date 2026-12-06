@@ -6,6 +6,7 @@ Projet Master Informatique — Spring Boot.
 
 ```
 diner-philosophes/
+├── RAPPORT.pdf           ← rapport technique du projet
 ├── CONTRAT_API.md        ← format des messages entre services (à lire en premier)
 ├── philosopher-service/  ← un philosophe (lancé en 5 instances)
 ├── supervisor-service/   ← gère les fourchettes (parties 2 et 3)
@@ -53,7 +54,10 @@ Options utiles (à ajouter dans `-Dspring-boot.run.arguments=...`) :
 - `--philosopher.delay-between-forks-ms=2000` : provoque facilement l'interblocage (partie 2) ;
 - `--philosopher.mode=both` : partie 3, les deux fourchettes demandées en une seule requête ;
 - `--philosopher.mode=tokens` : partie 3.3, protocole par jetons **sans superviseur** (lancer les 5 philosophes ; état visible sur http://localhost:8081/tokens, etc.) ;
-- `--philosopher.mode=graph` : partie 5, le philosophe sert de Master ou de Worker (voir [PARTIE_5.md](PARTIE_5.md)).
+- `--philosopher.mode=graph` : partie 5, le philosophe sert de Master ou de Worker. Lancer les 5 philosophes dans ce mode (le 1 est le Master, les 2 à 5 les Workers), puis ouvrir
+  http://localhost:8081/master/degrees?nodes=10000&edges=50000,
+  http://localhost:8081/master/reach?nodes=2000&edges=2600&from=0&to=7 ou
+  http://localhost:8081/master/benchmark?nodes=100000&edges=500000.
 
 Côté superviseur (partie 3) : `mvn spring-boot:run "-Dspring-boot.run.arguments=--supervisor.lock=false"`
 lance la version **sans verrou** (3.1). Par défaut, le verrou est activé (3.2).
@@ -103,10 +107,10 @@ vue *Debug* → clic droit → *Terminate/Disconnect All*.
 | 1. Philosophes gâtés + moniteur | fait — philosophes `--philosopher.mode=spoiled`, tableau de bord sur http://localhost:8090/ |
 | 2. Superviseur naïf + failles | fait — failles prouvées dans `supervisor-service/.../ForkServiceTest.java` |
 | 3.1 / 3.2 Sans verrou / avec verrou | fait — `supervisor.lock=false/true`, prouvé dans `supervisor-service/.../SectionCritiqueTest.java` |
-| 3.3 Protocole par jetons | fait — mode `tokens`, voir [CONCEPTION_3.3.md](CONCEPTION_3.3.md) |
-| 3.4 ZooKeeper | comparaison décrite dans [CONCEPTION_3.3.md](CONCEPTION_3.3.md) (non implémentée) |
+| 3.3 Protocole par jetons | fait — mode `tokens` |
+| 3.4 ZooKeeper | conception et comparaison décrites dans le rapport (non implémentée) |
 | 4. Tests | fait — unitaires (JUnit 5, Mockito, MockRestServiceServer), concurrence (threads + `CountDownLatch`, `TokenSimulationTest`), intégration HTTP (`SupervisorHttpIntegrationTest`, `TokenHttpIntegrationTest`), résilience (service injoignable, service trop lent : `SlowServiceResilienceTest`) |
-| 5. Master–Worker sur graphe | fait — degrés et accessibilité, relance des tâches, mesures : voir [PARTIE_5.md](PARTIE_5.md) |
+| 5. Master–Worker sur graphe | fait — degrés et accessibilité, relance des tâches, mesures de performance (voir le rapport) |
 | 6. DevOps | CI GitHub Actions faite (voir ci-dessous) ; Docker / Kafka / Kubernetes non réalisés (choix) |
 
 Lancer les tests d'un service : `mvn test` depuis son dossier.

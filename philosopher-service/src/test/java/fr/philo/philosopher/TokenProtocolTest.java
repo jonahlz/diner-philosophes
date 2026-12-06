@@ -66,7 +66,7 @@ class TokenProtocolTest {
         assertFalse(TokenProtocol.isBefore(3, 2, 3, 1));
     }
 
-    /** Trace de CONCEPTION_3.3.md : P2 rend F2 à P1, dont la demande est plus ancienne que la sienne. */
+    /** Scénario : P2 rend F2 à P1, dont la demande est plus ancienne que la sienne. */
     @Test
     void donneSonJetonAUneDemandePlusAncienneMemeSIlAFaim() {
         RecordingPeers peers = new RecordingPeers();

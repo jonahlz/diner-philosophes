@@ -11,7 +11,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 /**
- * Partie 3.3 : protocole distribué par jetons (voir CONCEPTION_3.3.md).
+ * Partie 3.3 : protocole distribué par jetons (voir le rapport, partie 3.3).
  *
  * - Chaque fourchette est un jeton unique. Au départ, le philosophe i a le jeton de la fourchette i.
  * - Pour manger, le philosophe i doit avoir les jetons de i et i+1.
