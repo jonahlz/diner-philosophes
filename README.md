@@ -60,6 +60,42 @@ lance la version **sans verrou** (3.1). Par défaut, le verrou est activé (3.2)
 
 Tableau de bord : http://localhost:8090/
 
+Nombre de philosophes : `--philosophers.count=N` (5 par défaut), à donner **à tous les services**
+(moniteur, superviseur et chaque philosophe). Le philosophe j écoute sur le port 8080 + j :
+au-delà de 9, le port 8090 du moniteur est pris, il faut alors changer `--peers.base-port`.
+
+## Lancer depuis Eclipse
+
+**Importer (une seule fois)** : *File → Import… → Maven → Existing Maven Projects*,
+choisir le dossier `diner-philosophes`, cocher les 3 projets, *Finish*.
+
+**Moniteur et superviseur** : clic droit sur `MonitorApplication.java` / `SupervisorApplication.java`
+→ *Run As → Java Application* (ou *Spring Boot App* avec STS).
+
+**Un philosophe = une configuration** (*Run → Run Configurations… → Java Application → New Configuration*) :
+
+| Champ | Valeur |
+|---|---|
+| Name | `Philosophe 1` |
+| Project | `philosopher-service` |
+| Main class | `fr.philo.philosopher.PhilosopherApplication` |
+| Arguments → Program arguments | `--server.port=8081 --philosopher.id=1` (+ `--philosopher.mode=...` si besoin) |
+
+Puis clic droit sur la configuration → *Duplicate*, et changer le nom, le port et l'id pour les philosophes 2 à 5.
+Les *Program arguments* remplacent `-Dspring-boot.run.arguments=...` : toutes les options de ce README s'y écrivent.
+
+**Tout lancer d'un clic : Launch Group**
+
+1. *Run Configurations…* → clic droit sur *Launch Group* → *New Configuration*, nom : `Dîner complet`.
+2. *Add…* dans cet ordre : moniteur, superviseur, Philosophe 1 à 5.
+3. Pour le moniteur et le superviseur, *Post launch action* = *Delay* (quelques secondes),
+   pour qu'ils soient prêts avant les philosophes.
+4. *Run → Dîner complet*.
+
+On peut créer un groupe par mode (par exemple `Dîner tokens` sans superviseur, `Master–Worker` en mode `graph`).
+Chaque service a sa console (bouton *Display Selected Console*) ; pour tout arrêter :
+vue *Debug* → clic droit → *Terminate/Disconnect All*.
+
 ## Avancement
 
 | Partie du sujet | État |
