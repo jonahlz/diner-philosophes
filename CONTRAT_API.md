@@ -7,9 +7,9 @@ On ne le modifie qu'après en avoir parlé ensemble.
 
 | Service              | Port            | Responsable  |
 |----------------------|-----------------|--------------|
-| `supervisor-service` | 8080            | Étudiant A   |
-| `philosopher-service`| 8081 à 8085 (une instance par philosophe, id 1 à 5) | Étudiant A |
-| `monitor-service`    | 8090            | Étudiant B   |
+| `supervisor-service` | 8080            | Jonah        |
+| `philosopher-service`| 8081 à 8085 (une instance par philosophe, id 1 à 5) | Jonah |
+| `monitor-service`    | 8090            | Benjamin     |
 
 ## 2. Un événement
 
